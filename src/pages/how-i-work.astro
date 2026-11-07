@@ -17,12 +17,10 @@ const steps = [
   <ol class="mt-12 border-t border-white/25">
     {
       steps.map(([t, d], i) => (
-        <li class="grid gap-3 border-b border-white/25 py-8 md:grid-cols-[6rem_1fr] md:gap-6">
-          <span class="text-3xl font-extrabold italic text-accent">{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h2 class="text-xl font-extrabold uppercase not-italic">{t}</h2>
-            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-text/90">{d}</p>
-          </div>
+        <li class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 border-b border-white/25 py-8 md:grid-cols-[6rem_1fr] md:items-start md:gap-x-6">
+          <span class="text-lg font-extrabold italic text-accent md:row-span-2 md:text-3xl">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="text-lg font-extrabold uppercase not-italic md:text-xl">{t}</h2>
+          <p class="col-span-2 mt-2 max-w-2xl text-sm leading-relaxed text-text/90 md:col-span-1 md:col-start-2">{d}</p>
         </li>
       ))
     }

@@ -77,7 +77,9 @@ const links = {
           }
         </ul>
         <details class="relative md:hidden">
-          <summary class="cursor-pointer list-none text-xs font-medium uppercase tracking-wide">Menu</summary>
+          <summary class="cursor-pointer list-none p-1" aria-label="Open menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </summary>
           <ul class="absolute right-0 mt-3 w-44 rounded-md border border-border bg-surface p-2 text-xs font-medium uppercase tracking-wide shadow-xl">
             {
               nav.map((n) => (
@@ -101,7 +103,7 @@ const links = {
     </main>
 
     <footer class="border-t border-white/25">
-      <div class="mx-auto grid max-w-6xl gap-6 px-6 py-12 text-xs font-medium uppercase tracking-wide md:grid-cols-3">
+      <div class="mx-auto hidden max-w-6xl gap-6 px-6 py-12 text-xs font-medium uppercase tracking-wide md:grid md:grid-cols-3">
         <a class="hover:text-accent" href="/games">Games</a>
         <a class="hover:text-accent md:text-center" href="/contact">About &amp; Contact</a>
         <ul class="flex flex-wrap gap-3 md:justify-end">
@@ -112,7 +114,7 @@ const links = {
           <li><a class="hover:text-accent" href={links.upwork} rel="noopener">Upwork</a></li>
         </ul>
       </div>
-      <p class="px-6 pb-8 text-center text-[11px] uppercase tracking-wide text-muted">
+      <p class="px-6 pb-8 pt-8 text-center text-[11px] uppercase tracking-wide text-muted md:pt-0">
         © {new Date().getFullYear()} Hammad Sid
       </p>
     </footer>
