@@ -116,7 +116,7 @@ const bullet = (t: string) => {
   }
 
   {
-    (videos.length > 0 || rest.length > 0 || p.gallery.length === 0) && (
+    (videos.length > 0 || rest.length > 0 || (p.gallery.length === 0 && sections.length === 0)) && (
       <section class:list={[sections.length ? 'mt-16 border-t border-white/25 pt-10' : 'mt-14']}>
         {sections.length > 0 && <h2 class="mb-8 text-2xl font-extrabold uppercase md:text-3xl">Gallery</h2>}
         <div class="grid grid-cols-2 items-start gap-4 lg:grid-cols-3">

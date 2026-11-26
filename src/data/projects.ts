@@ -287,6 +287,67 @@ const list: Project[] = [
       'Welcome to Car Crash! Dive into the adventure of taking your car as far as you can. Dodge obstacles and collect cash and gold to buy powerups and upgrade your experience. Grab collectibles on your way to ease your way as you go. Play mini-games to either multiply your money or entirely lose it! See your progress in the stats and complete missions to win rewards.',
     play: 'https://lord-hammad.itch.io/car-crash',
     featured: true,
+    facts: [
+      [
+        "Genre",
+        "3D endless runner"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Currencies",
+        "Cash and gold"
+      ],
+      [
+        "Features",
+        "Shop, missions, statistics, mini-games"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Run",
+        "text": "Take your car as far as you can. Weave through traffic lanes, dodge obstacles and collect cash and gold along the way. Collectibles and power-ups ease your path as you go.",
+        "shots": [
+          1,
+          2,
+          8
+        ]
+      },
+      {
+        "heading": "Shop and Upgrades",
+        "text": "Cash and gold buy power-ups and upgrades. Each upgrade has several levels, so you keep spending and keep getting further.",
+        "shots": [
+          3
+        ]
+      },
+      {
+        "heading": "Missions and Statistics",
+        "subs": [
+          {
+            "title": "Missions",
+            "text": "Complete missions to win rewards. Each mission shows a progress bar, so you can see what you are close to finishing."
+          },
+          {
+            "title": "Statistics",
+            "text": "See your progress in the stats screen: best records per game, and averages across your runs."
+          }
+        ],
+        "shots": [
+          4,
+          5
+        ]
+      },
+      {
+        "heading": "Mini-Games",
+        "text": "Between runs, play mini-games to either multiply your money or lose it entirely. High risk, high reward.",
+        "shots": [
+          6,
+          7
+        ]
+      }
+    ],
   },
   {
     slug: 'vrsim',
@@ -297,6 +358,83 @@ const list: Project[] = [
       'Experience the realtime simulation of courtroom proceedings in VR. Talk to others, present evidence and see a case being resolved. If you are alone, you can also simulate a proceeding against an AI lawyer and a robot judge.',
     play: 'https://lord-hammad.itch.io/vrsim',
     featured: true,
+    facts: [
+      [
+        "Genre",
+        "Virtual reality simulation"
+      ],
+      [
+        "Context",
+        "BS Computer Science final-year project, built with a teammate"
+      ],
+      [
+        "Engine",
+        "Unity, XR Interaction Toolkit, C#"
+      ],
+      [
+        "Multiplayer",
+        "Photon PUN 2 and Photon Voice"
+      ],
+      [
+        "Headset",
+        "Meta Quest 2 (via PCVR)"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Idea",
+        "text": "VRSim is a virtual reality platform for courtroom demonstration. It puts people in a shared virtual courtroom so they can practice and understand how a case unfolds, without needing a real one."
+      },
+      {
+        "heading": "Joining a Session",
+        "bullets": [
+          "Create or join: one player creates a room and others join with a name.",
+          "Roles: lawyer, judge and prosecutor are assigned in the lobby.",
+          "Waiting room: the lobby shows who has joined, and the proceeding starts once the room is ready."
+        ],
+        "shots": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "Inside the Courtroom",
+        "bullets": [
+          "Realtime multiplayer: talk to other players with spatial voice (Photon Voice) while the proceeding runs.",
+          "Shared state: everyone sees the same room, roles and case progress.",
+          "Play alone: if you are by yourself, simulate a proceeding against an AI lawyer and a robot judge."
+        ],
+        "shots": [
+          4,
+          5
+        ]
+      },
+      {
+        "heading": "Evidence and Resolution",
+        "text": "Evidence is a core part of a case, so it is a core part of the simulation.",
+        "bullets": [
+          "Present evidence: players put evidence in front of the court during the proceeding.",
+          "Evidence from images: evidence images can be turned into 3D objects using the Trellis 3D API running on Google Cloud.",
+          "Resolution: the proceeding runs through to a resolution of the case."
+        ],
+        "shots": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "heading": "Tech Stack",
+        "bullets": [
+          "Unity and XR Interaction Toolkit: VR interaction and locomotion.",
+          "Photon PUN 2: networked rooms and player sync.",
+          "Photon Voice: in-VR voice chat between players.",
+          "Trellis 3D API on Google Cloud: image-to-3D evidence.",
+          "Meta Quest 2: targeted through PCVR."
+        ]
+      }
+    ],
   },
   {
     slug: 'cross-fire',
@@ -306,6 +444,76 @@ const list: Project[] = [
     description:
       "Welcome to Cross Fire! You are trapped in an arena full of drama and chaos. The goal is to destroy the enemy center. Kill as many enemies as you can as you will find powerups along your way. But don't forget to collect the gold bars and diamonds as only they can lead you to the next phase of the game. You have to collect car parts and construct a car. You will have to use this car to fight tanks and destroy the enemy center!",
     play: 'https://lord-hammad.itch.io/cross-fire',
+    facts: [
+      [
+        "Genre",
+        "First-person shooter"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Modes",
+        "Story, Career, Multiplayer"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Premise",
+        "text": "You are trapped in an arena full of drama and chaos. The mission: destroy the enemy center. Along the way you fight militants, collect resources and, in the later phase, build a car and take on tanks."
+      },
+      {
+        "heading": "Main Menu",
+        "text": "The menu is built around four entries: Story, Career, Multiplayer and Upgrades. Each entry shows a short brief of what it holds.",
+        "shots": [
+          1,
+          2
+        ]
+      },
+      {
+        "heading": "Gameplay",
+        "bullets": [
+          "Shooting: first-person combat against enemy militants in a run-down industrial arena.",
+          "Power-ups: found along the way to help you survive.",
+          "Health: a health bar at the top of the screen tracks your condition."
+        ],
+        "shots": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "heading": "Goals and Phases",
+        "text": "Gold bars and diamonds are the key: only by collecting them do you unlock the next phase of the game.",
+        "subs": [
+          {
+            "title": "The objective tracker",
+            "text": "A running counter tracks enemies killed, gold bars, diamonds and car parts collected, so you always know what is left."
+          },
+          {
+            "title": "Phase two: build a car",
+            "text": "Collect the car parts to construct a vehicle."
+          },
+          {
+            "title": "The finale",
+            "text": "Use the car to fight tanks and destroy the enemy center."
+          }
+        ],
+        "shots": [
+          6
+        ]
+      },
+      {
+        "heading": "The Vehicle Section",
+        "text": "The car you built is driven through the arena in the final push toward the enemy base.",
+        "shots": [
+          7,
+          8
+        ]
+      }
+    ],
   },
   {
     slug: 'jimmy-the-runner',
@@ -315,6 +523,66 @@ const list: Project[] = [
     description:
       'Get ready for The Ultimate Endless Runner—a high-speed challenge that pushes your reflexes to the limit! Dash through one of the toughest obstacle-filled paths as you collect coins and grab powerful upgrades to enhance your run. Powerups will help you go further, but it’s your score that truly matters. Stay sharp and focused, because a single hit from an obstacle can bring your progress to an abrupt end. With nonstop action and the thrill of endless gameplay, this runner is all about how far you can go. Have fun and chase that high score!',
     play: 'https://lord-hammad.itch.io/jimmy-the-runner',
+    facts: [
+      [
+        "Genre",
+        "3D endless runner"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Controls",
+        "A and D keys to move left and right"
+      ],
+      [
+        "Features",
+        "Coins, power-ups, upgrades, high score"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Challenge",
+        "text": "A high-speed endless runner that tests your reflexes. The path is packed with obstacles, and a single hit ends the run, so how far you get is all down to focus."
+      },
+      {
+        "heading": "How to Play",
+        "bullets": [
+          "Move: A and D keys move Jimmy left and right.",
+          "Dodge: avoid obstacles and collect as many coins as possible.",
+          "Power-ups: grab them on the way to survive longer and boost your score.",
+          "Upgrade: spend your coins on upgrades and start stronger next run."
+        ],
+        "shots": [
+          2,
+          4
+        ]
+      },
+      {
+        "heading": "Upgrades",
+        "text": "Three upgrades, each with star levels and coin prices, let you build your run over time.",
+        "shots": [
+          1,
+          3
+        ]
+      },
+      {
+        "heading": "Gameplay",
+        "text": "A low-poly desert track, with scattered rocks and trees. The coin and distance counters stay on screen as you run.",
+        "shots": [
+          5,
+          6
+        ]
+      },
+      {
+        "heading": "Run Results",
+        "text": "When a run ends, the results panel shows the coins you earned and how far you got, then takes you back to the main menu to spend and go again.",
+        "shots": [
+          7
+        ]
+      }
+    ],
   },
   {
     slug: 'cosmic-havoc',
@@ -324,6 +592,64 @@ const list: Project[] = [
     description:
       'Welcome to the ultimate 2D Shooter Game, a fast-paced challenge spread across three thrilling levels! Use the arrow keys to move your character through action-packed environments while aiming and shooting at enemies with your mouse. Dodge incoming obstacles and stay ahead of relentless enemies that chase you down. If you need a break, just hit the Escape key to pause the game. With smooth controls and non-stop action, this shooter will test your reflexes and keep you hooked from start to finish. Get ready, aim, and survive—have fun!',
     play: 'https://lord-hammad.itch.io/cosmic-havoc',
+    facts: [
+      [
+        "Genre",
+        "2D space shooter"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Controls",
+        "Arrow keys to move, mouse to aim and shoot, Escape to pause"
+      ],
+      [
+        "Levels",
+        "3"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Game",
+        "text": "A fast-paced 2D shooter spread across three levels. Move through action-packed space while aiming and shooting at swarms of different enemies."
+      },
+      {
+        "heading": "Controls",
+        "bullets": [
+          "Move: arrow keys.",
+          "Aim and shoot: mouse.",
+          "Pause: the Escape key."
+        ],
+        "shots": [
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "Gameplay",
+        "bullets": [
+          "Enemy swarms: waves of different enemies, including ones that chase you down.",
+          "Obstacles: asteroids and debris to dodge while you fight.",
+          "Three levels: pick any from the level select, and move on when you clear one."
+        ],
+        "shots": [
+          4,
+          6,
+          8
+        ]
+      },
+      {
+        "heading": "Outcomes",
+        "text": "Clear a level to move on to the next, or lose and try again. Clean menus keep the loop quick.",
+        "shots": [
+          1,
+          5,
+          7
+        ]
+      }
+    ],
   },
   {
     slug: 'space-adventure',
@@ -333,6 +659,54 @@ const list: Project[] = [
     description:
       'You are trapped in the depths of space, and the only way out is to fight your way through! In this action-packed arena game, your mission is to defeat waves of enemies while navigating a hostile environment. Along the way, collect powerful upgrades that enhance your abilities and help you survive the chaos. Your ultimate goal is to find the hidden key that unlocks the portal to the next level. With each stage more challenging than the last, only the strongest and smartest will escape this galactic trap!',
     play: 'https://lord-hammad.itch.io/space-adventure',
+    facts: [
+      [
+        "Genre",
+        "3D platformer"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Controls",
+        "WASD to move, Space to jump, mouse to look"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Premise",
+        "text": "You are trapped in the depths of space, and the only way out is to fight your way through. Defeat waves of enemies in a hostile environment and find the hidden key that unlocks the portal to the next level."
+      },
+      {
+        "heading": "Menus and Instructions",
+        "text": "A main menu with New Game, Level Select, About and Instructions, plus an in-game instructions page so new players can learn the controls.",
+        "shots": [
+          1,
+          2
+        ]
+      },
+      {
+        "heading": "How to Play",
+        "bullets": [
+          "Move: WASD to move, Space to jump.",
+          "Flip: double-click Space to flip.",
+          "Look: use the mouse to look around.",
+          "Fight: defeat enemies by jumping over them.",
+          "Collect: pickups give health, lives and score.",
+          "Escape: collect the key to open the door, then reach the goal to win."
+        ],
+        "shots": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "heading": "Upgrades and Difficulty",
+        "text": "Along the way you collect powerful upgrades that enhance your abilities. Each stage is more challenging than the last."
+      }
+    ],
   },
   {
     slug: 'box-shooter',
@@ -342,6 +716,58 @@ const list: Project[] = [
     description:
       'In this fast-paced game, you have 30 seconds to score as many points as possible by interacting with different colored boxes. White boxes are your allies, granting you an extra 3 seconds each time you collect one, giving you a chance to extend your playtime. Orange boxes are your main source of points, rewarding you with 5 points for every successful hit. However, beware of the yellow boxes—they’ll deduct 3 points from your total score if you collect them. Strategy and quick reflexes are key as you race against the clock, aiming to maximize your score while avoiding costly mistakes.',
     play: 'https://lord-hammad.itch.io/box-shooter',
+    facts: [
+      [
+        "Genre",
+        "3D shooter"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Round length",
+        "30 seconds"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Challenge",
+        "text": "Thirty seconds on the clock. Score as many points as you can by hitting the right colored boxes and avoiding the wrong ones."
+      },
+      {
+        "heading": "The Boxes",
+        "subs": [
+          {
+            "title": "White boxes: allies",
+            "text": "Each one you collect adds 3 seconds, a chance to extend your playtime."
+          },
+          {
+            "title": "Orange boxes: points",
+            "text": "The main source of score, worth 5 points for every successful hit."
+          },
+          {
+            "title": "Yellow boxes: danger",
+            "text": "They deduct 3 points from your total if you collect them."
+          }
+        ],
+        "shots": [
+          1,
+          2
+        ]
+      },
+      {
+        "heading": "Strategy",
+        "text": "Quick reflexes and good decisions are key. Race the clock, maximize your score and avoid the costly mistakes."
+      },
+      {
+        "heading": "Game Over",
+        "text": "When the timer ends, your final score is shown with a Play Again option for another attempt.",
+        "shots": [
+          3
+        ]
+      }
+    ],
   },
   {
     slug: 'interstellar-escape',
@@ -351,6 +777,52 @@ const list: Project[] = [
     description:
       'Get ready for an epic space adventure where danger lurks at every turn! In this thrilling game, you’ll navigate a chaotic galaxy filled with deadly enemies and pools of toxic acid that can end your journey in an instant. Your survival depends on your ability to dodge, fight, and think fast. But it’s not all doom—along the way, you’ll find helpful powerups like extra lives, protective shields, and score boosts that make the journey even more exciting. Your ultimate goal: locate the hidden key and reach the door to escape to the next level. Brace yourself—it’s going to be a wild ride through space!',
     play: 'https://lord-hammad.itch.io/interstellar-escape',
+    facts: [
+      [
+        "Genre",
+        "2D platformer"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Levels",
+        "2"
+      ],
+      [
+        "Goal",
+        "Find the key, reach the door"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Premise",
+        "text": "A chaotic galaxy filled with deadly enemies and pools of toxic acid that can end your journey in an instant. Your survival depends on how well you dodge, fight and think."
+      },
+      {
+        "heading": "Menus and Levels",
+        "text": "A space-themed main menu with Start Game, Level Selection, Instructions and Credits, and two levels to play.",
+        "shots": [
+          1,
+          2
+        ]
+      },
+      {
+        "heading": "Gameplay",
+        "bullets": [
+          "Jump and dodge: train your jumping skills to cross acid pools and avoid enemies.",
+          "Power-ups: extra lives, protective shields and score boosts.",
+          "Lives and score: hearts and score stay visible on screen.",
+          "Objective: locate the hidden key and reach the door to escape to the next level."
+        ],
+        "shots": [
+          3,
+          4,
+          5
+        ]
+      }
+    ],
   },
   {
     slug: 'the-history-game',
@@ -359,6 +831,62 @@ const list: Project[] = [
     blurb: 'Check how well you know the American history',
     description:
       'Answer questions regarding American history from among 5 different categories. Maintain as long a streak as you can. Enjoy this simple but joyful treat made for history lovers.',
+    facts: [
+      [
+        "Genre",
+        "Quiz game"
+      ],
+      [
+        "Engine",
+        "Unity, C#"
+      ],
+      [
+        "Categories",
+        "5"
+      ]
+    ],
+    sections: [
+      {
+        "heading": "The Game",
+        "text": "A simple but joyful quiz made for history lovers. Answer questions about American history, one after another, and see how long you can keep going.",
+        "shots": [
+          1
+        ]
+      },
+      {
+        "heading": "How to Play",
+        "bullets": [
+          "Questions: answer questions drawn from a range of areas of American history.",
+          "Categories: choose from five different categories before you start.",
+          "Streaks: the goal is to answer as many questions as possible and build a streak.",
+          "Game over: the game ends as soon as you answer a question incorrectly."
+        ],
+        "shots": [
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "Question Flow",
+        "text": "Each question comes with four colored answer buttons and instant Correct or Wrong feedback. Many questions are paired with a historical image, which keeps the quiz visual and fun.",
+        "shots": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "heading": "Streaks and Stats",
+        "bullets": [
+          "Streak screen: shows your current streak after each round.",
+          "Stats screen: tracks total games played, total questions answered, average answers per game and your answer streaks."
+        ],
+        "shots": [
+          7,
+          8
+        ]
+      }
+    ],
   },
 ];
 
