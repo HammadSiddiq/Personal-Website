@@ -13,7 +13,22 @@ export function getStaticPaths() {
 const { project: p, next } = Astro.props;
 const paragraphs = (p.description ?? p.blurb).split(/\n\s*\n/);
 const videos = (p.videos ?? []).map((src) => ({ src, yt: youtubeId(src) }));
-const hasMedia = videos.length > 0 || p.gallery.length > 0;
+const sections = p.sections ?? [];
+
+// Images used inside sections (by number: 01.jpg = 1); the rest go to a gallery at the end.
+const used = new Set(sections.flatMap((s) => s.shots ?? []));
+const rest = p.gallery.filter((_, i) => !used.has(i + 1));
+const shotsOf = (nums: number[] = []) => nums.map((n) => p.gallery[n - 1]).filter(Boolean);
+const cols = (imgs: { w: number; h: number }[]) => {
+  const landscape = imgs[0].w > imgs[0].h;
+  if (landscape) return imgs.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2';
+  return imgs.length === 1 ? 'grid-cols-2 md:grid-cols-4' : imgs.length === 2 ? 'grid-cols-2 md:grid-cols-3' : 'grid-cols-2 md:grid-cols-4';
+};
+// Bullets written as "Label: text" get a bold label.
+const bullet = (t: string) => {
+  const i = t.indexOf(': ');
+  return i > 0 && i < 28 ? { label: t.slice(0, i), text: t.slice(i + 2) } : { label: '', text: t };
+};
 ---
 
 <Base title={p.title} description={p.blurb}>
@@ -29,37 +44,110 @@ const hasMedia = videos.length > 0 || p.gallery.length > 0;
       )
     }
     <p class:list={['text-xs font-medium uppercase tracking-widest text-muted', p.play ? 'mt-5' : '']}>{p.genre}</p>
-    <div class="mt-6 space-y-4 text-base leading-relaxed md:text-lg">
+    <div class="mt-6 max-w-3xl space-y-4 text-base leading-relaxed md:text-lg">
       {paragraphs.map((t) => <p>{t}</p>)}
     </div>
   </div>
 
-  <div class="mt-14 grid grid-cols-2 items-start gap-4 lg:grid-cols-3">
-    {
-      videos.map((v) =>
-        v.yt ? (
-          <div class="col-span-full aspect-video overflow-hidden rounded-sm">
-            <iframe
-              class="h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${v.yt}`}
-              title={`${p.title} video`}
-              loading="lazy"
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              allowfullscreen
-            />
+  {
+    p.facts && (
+      <dl class="mt-10 grid border-y border-white/25 py-2 sm:grid-cols-[10rem_1fr]">
+        {p.facts.map(([k, v]) => (
+          <>
+            <dt class="pt-3 text-[11px] font-bold uppercase tracking-widest text-muted sm:py-3">{k}</dt>
+            <dd class="pb-3 pt-1 text-sm sm:py-3">{v}</dd>
+          </>
+        ))}
+      </dl>
+    )
+  }
+
+  {
+    sections.map((sec) => {
+      const imgs = shotsOf(sec.shots);
+      return (
+        <section class="mt-16 border-t border-white/25 pt-10">
+          <h2 class="text-2xl font-extrabold uppercase md:text-3xl">{sec.heading}</h2>
+          <div class="mt-5 max-w-3xl space-y-5 text-sm leading-relaxed md:text-base">
+            {sec.text && <p>{sec.text}</p>}
+            {sec.bullets && (
+              <ul class="space-y-2.5">
+                {sec.bullets.map((b) => {
+                  const { label, text } = bullet(b);
+                  return (
+                    <li class="flex gap-3">
+                      <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{label && <strong class="font-bold">{label}: </strong>}{text}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {sec.subs?.map((sub) => (
+              <div class="pt-2">
+                <h3 class="text-sm font-bold uppercase tracking-wide text-accent">{sub.title}</h3>
+                {sub.text && <p class="mt-2">{sub.text}</p>}
+                {sub.bullets && (
+                  <ul class="mt-2 space-y-2.5">
+                    {sub.bullets.map((b) => {
+                      const { label, text } = bullet(b);
+                      return (
+                        <li class="flex gap-3">
+                          <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{label && <strong class="font-bold">{label}: </strong>}{text}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
-        ) : (
-          <video class="col-span-full w-full rounded-sm" controls preload="metadata" playsinline src={v.src} />
-        ),
-      )
-    }
-    {
-      p.gallery.map((g) => (
-        <img src={g.src} width={g.w} height={g.h} alt={`${p.title} screenshot`} class="w-full rounded-sm" loading="lazy" />
-      ))
-    }
-    {!hasMedia && <div class="img-placeholder col-span-full aspect-video w-full rounded-sm" />}
-  </div>
+          {imgs.length > 0 && (
+            <div class={`mt-8 grid items-start gap-4 ${cols(imgs)}`}>
+              {imgs.map((g) => (
+                <img src={g.src} width={g.w} height={g.h} alt={`${p.title}: ${sec.heading}`} class="w-full rounded-sm" loading="lazy" />
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    })
+  }
+
+  {
+    (videos.length > 0 || rest.length > 0 || p.gallery.length === 0) && (
+      <section class:list={[sections.length ? 'mt-16 border-t border-white/25 pt-10' : 'mt-14']}>
+        {sections.length > 0 && <h2 class="mb-8 text-2xl font-extrabold uppercase md:text-3xl">Gallery</h2>}
+        <div class="grid grid-cols-2 items-start gap-4 lg:grid-cols-3">
+          {
+            videos.map((v) =>
+              v.yt ? (
+                <div class="col-span-full aspect-video overflow-hidden rounded-sm">
+                  <iframe
+                    class="h-full w-full"
+                    src={`https://www.youtube-nocookie.com/embed/${v.yt}`}
+                    title={`${p.title} video`}
+                    loading="lazy"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen
+                  />
+                </div>
+              ) : (
+                <video class="col-span-full w-full rounded-sm" controls preload="metadata" playsinline src={v.src} />
+              ),
+            )
+          }
+          {
+            rest.map((g) => (
+              <img src={g.src} width={g.w} height={g.h} alt={`${p.title} screenshot`} class="w-full rounded-sm" loading="lazy" />
+            ))
+          }
+          {p.gallery.length === 0 && videos.length === 0 && <div class="img-placeholder col-span-full aspect-video w-full rounded-sm" />}
+        </div>
+      </section>
+    )
+  }
 
   {
     projects.length > 1 && (
