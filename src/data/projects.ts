@@ -21,7 +21,7 @@ export interface Project {
   genre: string; // e.g. "3D Platformer", "VR Simulation"
   blurb: string; // short text for cards
   description?: string; // full text for the project page; separate paragraphs with a blank line
-  play?: string; // itch.io URL. Powers the "Try it" and "Play →" links. Leave out if there is no link.
+  play?: string; // itch.io or Google Play URL. Powers the "Try it" and "Play →" links. Leave out if there is no link.
   videos?: string[]; // YouTube links, or /videos/<file>.mp4 for a file in public/videos
   facts?: [string, string][]; // "At a glance" rows on the page, e.g. ['Engine', 'Unity 6']
   sections?: Section[]; // case-study sections shown under the overview
@@ -157,6 +157,7 @@ const list: Project[] = [
         ],
       },
     ],
+    play: 'https://hammadsid.itch.io/color-combat',
     featured: true,
     latest: true,
   },
@@ -276,6 +277,7 @@ const list: Project[] = [
         ],
       },
     ],
+    play: 'https://play.google.com/store/apps/details?id=com.visualfidelitystudio.rockbottom',
     featured: true,
   },
   {

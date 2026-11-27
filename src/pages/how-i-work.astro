@@ -1,26 +1,153 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const steps = [
-  ['Scope', 'We agree on what "done" looks like before any code is written: features, platforms (mobile or VR headset), and constraints.'],
-  ['Prototype', 'I build the riskiest mechanic first in Unity, so problems show up early and cheaply.'],
-  ['Build in Small Steps', 'Regular playable builds, so you can see progress and steer it as we go.'],
-  ['Polish & Test', 'Performance, edge cases, and testing on real devices before anything is handed over.'],
-  ['Handoff', 'Clean, documented C# code and a build you can run yourself.'],
+type Stage = { title: string; text: string; points: string[]; tools: string[]; note?: string };
+
+const stages: Stage[] = [
+  {
+    title: 'Scope & Quote',
+    note: 'Client projects',
+    text: 'Every client project starts with a written agreement, so there are no surprises later.',
+    points: [
+      'One Notion doc holds the quote, timeline, scope and cost.',
+      'It spells out what is included, what is not, and the limitations.',
+      'Work starts once the doc is agreed.',
+    ],
+    tools: ['Notion'],
+  },
+  {
+    title: 'Ideation & Planning',
+    text: 'Three documents, three jobs. Together they turn an idea into a plan the whole team can follow.',
+    points: [
+      'GDD: the game itself. Mechanics, technical details and reference games for inspiration.',
+      'TDD: the technical design. How the code and systems will be structured.',
+      'Game Plan: how the game gets built. Phases in order, the tools used in each phase, and who is responsible for what, all in one doc.',
+      'Tasks are tracked on a Trello board.',
+    ],
+    tools: ['Claude Skills', 'GDD', 'TDD', 'Game Plan', 'Trello'],
+  },
+  {
+    title: 'Prototyping',
+    text: 'The riskiest mechanic gets built first, with placeholder art, so problems show up early and cheaply.',
+    points: [
+      'A playable test within days, not weeks.',
+      'If it is not fun with boxes and capsules, it will not be fun with art.',
+    ],
+    tools: ['Unity', 'C#'],
+  },
+  {
+    title: 'Core Mechanics',
+    text: 'The prototype is rebuilt properly as the game’s foundation.',
+    points: [
+      'Clean, modular C# that is easy to tune and extend.',
+      'Values live in data (such as ScriptableObjects), so balancing never needs a rebuild of the logic.',
+    ],
+    tools: ['Unity', 'C#'],
+  },
+  {
+    title: 'Asset Creation & Collection',
+    text: 'Final art arrives once the mechanics are proven, so no time is wasted on assets for ideas that get cut.',
+    points: [
+      'Mood boards keep the art direction consistent.',
+      'AI-generated 3D models and concept art for speed, Asset Store packs where they fit.',
+      'Everything is cleaned up and optimized before it goes in the game.',
+    ],
+    tools: ['Meshy AI', 'ChatGPT', 'Asset Store', 'Milanote'],
+  },
+  {
+    title: 'UI',
+    text: 'Screens are designed first and built second.',
+    points: [
+      'Layouts and flows are mocked up before any Unity work.',
+      'Screens are built to scale across phone sizes.',
+    ],
+    tools: ['Figma', 'ChatGPT'],
+  },
+  {
+    title: 'Audio & SFX',
+    text: 'Sound is added early enough to shape how the game feels, not bolted on at the end.',
+    points: [
+      'Generated and library sounds for effects and music.',
+      'Everything is edited and balanced, so no sound is louder than it should be.',
+    ],
+    tools: ['ElevenLabs', 'Pixabay', 'Mixkit', 'Audacity'],
+  },
+  {
+    title: 'VFX',
+    text: 'Effects make actions feel good, so they get their own pass.',
+    points: [
+      'Particles for hits, pickups, breaks and celebrations.',
+      'Custom Unity editor tools speed up repetitive effect setup.',
+    ],
+    tools: ['Unity', 'Asset Store', 'Editor Tools'],
+  },
+  {
+    title: 'Polish & Optimization',
+    text: 'The difference between a working game and a good one.',
+    points: [
+      'Juice, animation and feel tuning.',
+      'Profiling so the game holds its frame-rate target on real devices.',
+      'Editor tools automate repeatable cleanup.',
+    ],
+    tools: ['Unity', 'Editor Tools'],
+  },
+  {
+    title: 'Testing',
+    text: 'Testing runs all through the project, with a final pass before release.',
+    points: [
+      'Frequent playable builds, so you can try the game and steer it as we go.',
+      'Final checks on real devices: performance, edge cases and different screen sizes.',
+    ],
+    tools: ['Unity', 'Real devices'],
+  },
+  {
+    title: 'Release & Handoff',
+    text: 'The game ships, and you get everything you need to keep going.',
+    points: [
+      'Release-ready builds, uploaded and set up on your store of choice.',
+      'Clean, documented C# code and a build you can run yourself.',
+    ],
+    tools: ['Unity', 'Google Play', 'itch.io'],
+  },
 ];
 ---
 
-<Base title="How I Work" description="How Hammad Sid scopes, builds, and delivers Unity games and VR projects.">
+<Base title="How I Work" description="How Hammad Sid takes Unity games from scope to release: the stages, the tools and the approach at each step.">
   <h1 class="text-4xl font-extrabold md:text-5xl">How I Work</h1>
-  <p class="mt-3 max-w-2xl text-sm text-muted">A simple process that keeps projects predictable.</p>
+  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+    A clear process, from first quote to final build. Here are the stages, the approach I take at each one, and the tools I use.
+  </p>
 
   <ol class="mt-12 border-t border-white/25">
     {
-      steps.map(([t, d], i) => (
+      stages.map((s, i) => (
         <li class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 border-b border-white/25 py-8 md:grid-cols-[6rem_1fr] md:items-start md:gap-x-6">
-          <span class="text-lg font-extrabold italic text-accent md:row-span-2 md:text-3xl">{String(i + 1).padStart(2, '0')}</span>
-          <h2 class="text-lg font-extrabold uppercase not-italic md:text-xl">{t}</h2>
-          <p class="col-span-2 mt-2 max-w-2xl text-sm leading-relaxed text-text/90 md:col-span-1 md:col-start-2">{d}</p>
+          <span class="text-lg font-extrabold italic text-accent md:row-span-4 md:text-3xl">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="flex flex-wrap items-baseline gap-x-3 text-lg font-extrabold uppercase not-italic md:text-xl">
+            {s.title}
+            {s.note && <span class="text-[10px] font-medium not-italic tracking-widest text-muted">{s.note}</span>}
+          </h2>
+          <p class="col-span-2 mt-2 max-w-2xl text-sm leading-relaxed text-text/90 md:col-span-1 md:col-start-2">{s.text}</p>
+          <ul class="col-span-2 mt-4 max-w-2xl space-y-2 text-sm leading-relaxed text-text/90 md:col-span-1 md:col-start-2">
+            {s.points.map((pt) => {
+              const k = pt.indexOf(': ');
+              const label = k > 0 && k < 14 ? pt.slice(0, k) : '';
+              return (
+                <li class="flex gap-3">
+                  <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span>{label && <strong class="font-bold">{label}: </strong>}{label ? pt.slice(k + 2) : pt}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="col-span-2 mt-5 md:col-span-1 md:col-start-2">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-muted">Tools</p>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {s.tools.map((t) => (
+                <li class="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium">{t}</li>
+              ))}
+            </ul>
+          </div>
         </li>
       ))
     }
