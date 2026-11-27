@@ -11,9 +11,10 @@ const stages: Stage[] = [
     points: [
       'One Notion doc holds the quote, timeline, scope and cost.',
       'It spells out what is included, what is not, and the limitations.',
+      'Claude helps draft the quote and scope, and I review every line before it goes to you.',
       'Work starts once the doc is agreed.',
     ],
-    tools: ['Notion'],
+    tools: ['Notion', 'Claude'],
   },
   {
     title: 'Ideation & Planning',
@@ -24,7 +25,7 @@ const stages: Stage[] = [
       'Game Plan: how the game gets built. Phases in order, the tools used in each phase, and who is responsible for what, all in one doc.',
       'Tasks are tracked on a Trello board.',
     ],
-    tools: ['Claude Skills', 'GDD', 'TDD', 'Game Plan', 'Trello'],
+    tools: ['Trello', 'Claude Skills', 'GDD', 'TDD', 'Game Plan'],
   },
   {
     title: 'Prototyping',
@@ -52,7 +53,7 @@ const stages: Stage[] = [
       'AI-generated 3D models and concept art for speed, Asset Store packs where they fit.',
       'Everything is cleaned up and optimized before it goes in the game.',
     ],
-    tools: ['Meshy AI', 'ChatGPT', 'Asset Store', 'Milanote'],
+    tools: ['Meshy AI', 'ChatGPT', 'Asset Store'],
   },
   {
     title: 'UI',
@@ -92,13 +93,23 @@ const stages: Stage[] = [
     tools: ['Unity', 'Editor Tools'],
   },
   {
-    title: 'Testing',
-    text: 'Testing runs all through the project, with a final pass before release.',
+    title: 'Economy & Progression Balancing',
+    text: 'Before final testing, the in-game economy and progression get their own pass, because that is what keeps players coming back.',
+    points: [
+      'Fairness: prices, rewards and upgrade costs are tested so the game is neither too grindy nor too easy.',
+      'Progression: pacing is checked to see whether it stays interesting and engaging, run after run.',
+      'Tuning: values are adjusted in the Balance Lab and retested until it feels right.',
+    ],
+    tools: ['Claude Skills', 'Editor Tools', 'Balance Lab'],
+  },
+  {
+    title: 'Final Testing',
+    text: 'Testing runs all through the project, and this is the final pass before release.',
     points: [
       'Frequent playable builds, so you can try the game and steer it as we go.',
       'Final checks on real devices: performance, edge cases and different screen sizes.',
     ],
-    tools: ['Unity', 'Real devices'],
+    tools: ['Unity Editor', 'Real Devices'],
   },
   {
     title: 'Release & Handoff',
@@ -107,7 +118,16 @@ const stages: Stage[] = [
       'Release-ready builds, uploaded and set up on your store of choice.',
       'Clean, documented C# code and a build you can run yourself.',
     ],
-    tools: ['Unity', 'Google Play', 'itch.io'],
+    tools: ['Google Play', 'Apple App Store', 'Steam'],
+  },
+  {
+    title: 'Game Ads',
+    text: 'Once the game is out, it needs ads that show it off.',
+    points: [
+      'Gameplay footage and screenshots are captured for the ad creatives.',
+      'Short ad clips are edited to show the best moments in the first few seconds.',
+    ],
+    tools: ['ShareX', 'Kapwing'],
   },
 ];
 ---
