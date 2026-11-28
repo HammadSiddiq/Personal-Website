@@ -18,6 +18,37 @@ const whatIDo = [
   },
 ];
 
+const jobs = [
+  {
+    role: 'Unity Game Developer',
+    company: 'Visual Fidelity Studio',
+    points: [
+      'Built Rock Bottom, a hyper-casual mobile game, now on Google Play.',
+      'Designed the upgrade economy and tuned it with an in-game Balance Lab.',
+      'Currently working on Troop Smash, a player-versus-player combat game.',
+      'Worked across the stack: gameplay, VFX, UI and optimization.',
+    ],
+  },
+  {
+    role: 'Unity Game Developer',
+    company: 'Tech Emulsion',
+    points: [
+      'Built 2D and 3D games for mobile and PC in the Unity Editor with C# scripting.',
+      'Created a city simulation game, building the city and setting up its NPCs, and a fighting game where a player-led army battles a CPU army, with speech-to-text voice commands and an NPC combat system.',
+      'Built a complete MCQ-based educational history game with a full game loop, scoring, persistence and a polished UI.',
+    ],
+  },
+  {
+    role: 'Freelance Unity Developer',
+    company: '',
+    link: true,
+    points: [
+      'Created and debugged games, and tutored clients in Unity.',
+      'Projects start with a written scope and quote, then move through a clear process.',
+    ],
+  },
+];
+
 const work = [
   { slug: 'rock-bottom', title: 'Rock Bottom', line: 'Hyper-casual mobile drilling game with a deep upgrade economy.' },
   { slug: 'color-combat', title: 'Color Combat', line: '2D arena shooter with offline bots and online rooms of up to 20 players.' },
@@ -45,8 +76,8 @@ const tools = [
   <section class="mt-12 max-w-3xl">
     <h2 class="text-xl font-extrabold uppercase md:text-2xl">Summary</h2>
     <div class={`mt-5 space-y-4 ${body}`}>
-      <p>I'm a Unity game developer based in Pakistan. I build mobile and VR games in Unity and C#, and the Unity tools that make them faster to build.</p>
-      <p>I work as a Unity Game Developer at Visual Fidelity Studio, an Australian game studio, and take on freelance Unity projects alongside.</p>
+      <p>Unity Game Developer with 2.5+ years of professional experience developing 20+ mobile games and prototypes using Unity and C#. Skilled in gameplay programming, physics-based mechanics, multiplayer systems with Photon PUN, and integrations for ad mediation, analytics and in-app purchases.</p>
+      <p>I specialize in rapid prototyping and polished gameplay through performance optimization, VFX/SFX, haptics and game feel, with a focus on VR and hyper-casual games. I work on both 2D and 3D games across mobile, PC and VR.</p>
     </div>
   </section>
 
@@ -68,43 +99,29 @@ const tools = [
   <!-- Experience -->
   <section class="mt-14 border-t border-white/25 pt-10">
     <h2 class="text-xl font-extrabold uppercase md:text-2xl">Experience</h2>
-    <div class="mt-6 max-w-3xl">
-      <h3 class="text-sm font-bold uppercase tracking-wide text-accent">Unity Game Developer</h3>
-      <p class="mt-1 text-xs uppercase tracking-wide text-muted">Visual Fidelity Studio</p>
-      <ul class={`mt-4 space-y-2.5 ${body}`}>
-        {
-          [
-            'Built Rock Bottom, a hyper-casual mobile game, now on Google Play.',
-            'Designed the upgrade economy and tuned it with an in-game Balance Lab.',
-            'Worked across the stack: gameplay, VFX, UI and optimization.',
-          ].map((t) => (
-            <li class="flex gap-3">
-              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              <span>{t}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <div class="mt-8 max-w-3xl">
-      <h3 class="text-sm font-bold uppercase tracking-wide text-accent">Freelance Unity Developer</h3>
-      <ul class={`mt-4 space-y-2.5 ${body}`}>
-        {
-          [
-            'Mobile and VR games and Unity tools for clients.',
-            'Projects start with a written scope and quote, then move through a clear process.',
-          ].map((t) => (
-            <li class="flex gap-3">
-              <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-              <span>{t}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <a href="/how-i-work" class="mt-5 inline-flex items-center gap-2 text-xs font-medium hover:text-accent">
-        See how I work
-        <span class="circle-arrow !h-6 !w-6 text-xs">→</span>
-      </a>
+    <div class="mt-6 space-y-10">
+      {
+        jobs.map((j) => (
+          <div class="max-w-3xl">
+            <h3 class="text-sm font-bold uppercase tracking-wide text-accent">{j.role}</h3>
+            {j.company && <p class="mt-1 text-xs uppercase tracking-wide text-muted">{j.company}</p>}
+            <ul class={`mt-4 space-y-2.5 ${body}`}>
+              {j.points.map((t) => (
+                <li class="flex gap-3">
+                  <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            {j.link && (
+              <a href="/how-i-work" class="mt-5 inline-flex items-center gap-2 text-xs font-medium hover:text-accent">
+                See how I work
+                <span class="circle-arrow !h-6 !w-6 text-xs">→</span>
+              </a>
+            )}
+          </div>
+        ))
+      }
     </div>
   </section>
 
