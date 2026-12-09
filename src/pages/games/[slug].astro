@@ -150,6 +150,14 @@ const bullet = (t: string) => {
   }
 
   {
+    p.privacy && (
+      <p class="mt-12 text-xs">
+        <a href={p.privacy} class="text-muted underline underline-offset-4 hover:text-accent">Privacy Policy</a>
+      </p>
+    )
+  }
+
+  {
     projects.length > 1 && (
       <div class="mt-20 border-t border-white/25 pt-10 text-right">
         <a href={`/games/${next.slug}`} class="inline-flex items-center gap-4 text-3xl font-extrabold italic text-accent">

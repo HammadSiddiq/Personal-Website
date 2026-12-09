@@ -5,12 +5,14 @@ interface Props {
   title?: string;
   description?: string;
   full?: boolean; // full-bleed page (no width container), used by the home page
+  noindex?: boolean; // adds <meta name="robots" content="noindex, nofollow">
 }
 
 const {
   title = 'Hammad Sid',
   description = 'Hammad Sid, a Unity game developer building mobile and VR games.',
   full = false,
+  noindex = false,
 } = Astro.props;
 
 const nav = [
@@ -42,6 +44,7 @@ const links = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

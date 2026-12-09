@@ -23,6 +23,7 @@ export interface Project {
   description?: string; // full text for the project page; separate paragraphs with a blank line
   play?: string; // itch.io or Google Play URL. Powers the "Try it" and "Play →" links. Leave out if there is no link.
   videos?: string[]; // YouTube links, or /videos/<file>.mp4 for a file in public/videos
+  privacy?: string; // optional link to a privacy policy page, shown on the game page
   facts?: [string, string][]; // "At a glance" rows on the page, e.g. ['Engine', 'Unity 6']
   sections?: Section[]; // case-study sections shown under the overview
   featured?: boolean; // shown in the numbered list on the home page (first 3, the latest one is excluded)
@@ -350,6 +351,7 @@ const list: Project[] = [
         ]
       }
     ],
+    privacy: '/car-crash/privacy-policy',
   },
   {
     slug: 'vrsim',

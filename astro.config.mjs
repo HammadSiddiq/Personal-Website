@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://hammadsid.com',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/card-deal') })],
   redirects: {
     '/projects': '/games',
     '/projects/[slug]': '/games/[slug]',
