@@ -118,6 +118,7 @@ const list: Project[] = [
         ],
       },
     ],
+    play: 'https://drive.google.com/file/d/1AkgsCtdy2bUSBrdNA41ns3q_uTltMpt4/view?usp=sharing',
     featured: true,
     latest: true,
   },
