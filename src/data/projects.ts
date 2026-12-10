@@ -33,6 +33,95 @@ export interface Project {
 // Add new Unity projects here, in display order. Each one gets its own page at /games/<slug>.
 const list: Project[] = [
   {
+    slug: 'card-deal',
+    title: 'Card Deal',
+    genre: 'Card Game',
+    blurb: 'A cartoon property-collecting card game, played against bots at a cozy living-room table',
+    description:
+      'Card Deal is a cartoon property-collecting card game for Android. Be the first to complete 3 full property sets, using rent, steals, swaps and a well-timed Just Say No to stay ahead of 1 to 4 bot opponents.\n\nEvery card is hand-drawn in a bright cartoon style, and the game plays on a living-room table with big avatars, a shuffle-and-deal animation and drag-and-drop cards. It is built solo in Unity 6.',
+    facts: [
+      ['Genre', 'Property-collecting card game'],
+      ['Platform', 'Android'],
+      ['Engine', 'Unity 6, C#'],
+      ['Players', 'You against 1 to 4 bots (2 to 5 player games)'],
+      ['Status', 'In development, online multiplayer planned'],
+      ['Development', 'Solo project'],
+    ],
+    sections: [
+      {
+        heading: 'Core Gameplay',
+        text: 'The goal is simple: be the first player to complete 3 full property sets.',
+        subs: [
+          {
+            title: 'Your turn',
+            bullets: [
+              'Draw: take 2 cards, or 5 if your hand is empty.',
+              'Play: up to 3 cards per turn.',
+              'Discard: drop down to 7 cards at the end of the turn.',
+            ],
+          },
+        ],
+        shots: [3, 4],
+      },
+      {
+        heading: 'Cards',
+        bullets: [
+          'Properties and wilds: go on your table to build sets.',
+          'Money: goes in your bank and pays your debts.',
+          'Action and rent cards: charge rent, steal or swap properties, or make everyone pay.',
+          'Just Say No: cancels an attack played against you.',
+          'House rule: any card can be banked, including property and wild cards. A single setting turns this on or off.',
+        ],
+        shots: [5],
+      },
+      {
+        heading: 'Bots and Match Setup',
+        bullets: [
+          'Match size: play 2, 3 or 4 total players, you plus bots.',
+          'Bot difficulty: Beginner, Pro or Expert.',
+          'Offline: no internet connection needed.',
+        ],
+        shots: [2],
+      },
+      {
+        heading: 'Look and Feel',
+        bullets: [
+          '59 hand-drawn cartoon cards, made with ChatGPT.',
+          'Living-room table: sofas, big avatars and cartoon UI.',
+          'Card-game presentation: shuffle and deal animation, face-down fans for opponents’ hands and a loose discard pile in the center.',
+          'Emotes: quick emoji reactions to other players.',
+        ],
+        shots: [1],
+      },
+      {
+        heading: 'Controls and UI',
+        bullets: [
+          'Drag a card to the center to play it, or tap to play.',
+          'Card zoom: a card can be enlarged so it is easy to read.',
+          'Set tracker: each player shows how many of the 3 sets they have.',
+          'Pause menu: resume or quit to the menu.',
+        ],
+        shots: [6, 7],
+      },
+      {
+        heading: 'Quality and Testing',
+        bullets: [
+          'Automated tests: 685 EditMode tests and 35 PlayMode tests cover the game rules and flow.',
+          'Android build: runs on phones in landscape.',
+        ],
+      },
+      {
+        heading: 'What Is Next',
+        bullets: [
+          'Online multiplayer is planned.',
+          'Sound effects, an upgrade screen and a Google Play release are planned.',
+        ],
+      },
+    ],
+    featured: true,
+    latest: true,
+  },
+  {
     slug: 'color-combat',
     title: 'Color Combat',
     genre: '2D Arena Shooter',
@@ -160,7 +249,6 @@ const list: Project[] = [
     ],
     play: 'https://hammadsid.itch.io/color-combat',
     featured: true,
-    latest: true,
   },
   {
     slug: 'rock-bottom',
@@ -361,7 +449,6 @@ const list: Project[] = [
     description:
       'Experience the realtime simulation of courtroom proceedings in VR. Talk to others, present evidence and see a case being resolved. If you are alone, you can also simulate a proceeding against an AI lawyer and a robot judge.',
     play: 'https://lord-hammad.itch.io/vrsim',
-    featured: true,
     facts: [
       [
         "Genre",
